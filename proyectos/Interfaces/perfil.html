@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi Perfil de Usuario</title>
+
+    <!-- CSS PRINCIPAL -->
+    <link rel="stylesheet" href="estilos/estilo-principal.css">
+
+    <!-- CSS ESPECÍFICO DEL PERFIL -->
+    <link rel="stylesheet" href="estilos/estilo_perfil.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         CONTENIDO PRINCIPAL
+    ========================== -->
+
+    <main class="profile-container">
+
+        <!-- =========================
+             ENCABEZADO DEL PERFIL
+        ========================== -->
+
+        <header class="profile-page-header">
+
+            <h1>Mi Perfil de Usuario</h1>
+
+            <div class="profile-user-avatar">
+                U
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             CONTENIDO DEL PERFIL
+        ========================== -->
+
+        <section class="profile-content">
+
+            <!-- =========================
+                 TARJETA DE INFORMACIÓN
+                 DEL USUARIO
+            ========================== -->
+
+            <article class="profile-card">
+
+                <!-- Botón para añadir imagen -->
+
+                <button
+                    class="profile-add-button"
+                    type="button"
+                    aria-label="Añadir imagen"
+                >
+                    +
+                </button>
+
+
+                <!-- Imagen del usuario -->
+
+                <div class="profile-avatar">
+
+                    <img
+                        src="assets/jad-avatar.png"
+                        alt="Avatar de JAD"
+                    >
+
+                </div>
+
+
+                <!-- Información del estudiante -->
+
+                <div class="profile-information">
+
+                    <h2>¡Hola, JAD Aventurero!</h2>
+
+                    <p>Estudiante Nivel 15</p>
+
+                </div>
+
+
+                <!-- Separador -->
+
+                <div class="profile-divider"></div>
+
+
+                <!-- Estado de verificación -->
+
+                <div class="profile-status">
+
+                    <span class="status-check">
+                        ✓
+                    </span>
+
+                    <span>
+                        Tu cuenta es segura y está verificada
+                    </span>
+
+                </div>
+
+            </article>
+
+
+            <!-- =========================
+                 CONFIGURACIÓN DE
+                 SEGURIDAD
+            ========================== -->
+
+            <article class="security-card">
+
+                <!-- Botón cerrar -->
+
+                <button
+                    class="security-close-button"
+                    type="button"
+                    aria-label="Cerrar"
+                >
+                    ×
+                </button>
+
+
+                <!-- Título -->
+
+                <h2>Configuración de Seguridad</h2>
+
+
+                <!-- Formulario de seguridad -->
+
+                <form class="security-form">
+
+                    <!-- =========================
+                         CORREO Y CONTRASEÑA
+                    ========================== -->
+
+                    <div class="security-fields">
+
+                        <!-- Correo electrónico -->
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Correo electrónico
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <span class="input-icon">
+                                    ✉
+                                </span>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    value="estudiante@mathy.com"
+                                    readonly
+                                >
+
+                                <span class="lock-icon">
+                                    ♙
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Contraseña actual -->
+
+                        <div class="form-group">
+
+                            <label for="password">
+                                Contraseña actual
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    value="12345678"
+                                    readonly
+                                >
+
+                                <span class="lock-icon">
+                                    ♙
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =========================
+                         DESCRIPCIÓN DE SEGURIDAD
+                    ========================== -->
+
+                    <p class="security-description">
+
+                        Para proteger tus datos, debes verificar
+                        tu identidad antes de editar.
+
+                    </p>
+
+
+                    <!-- =========================
+                         ENVÍO DEL CÓDIGO
+                    ========================== -->
+
+                    <button
+                        class="send-code-button"
+                        type="button"
+                    >
+                        Enviar código de acceso
+                    </button>
+
+
+                    <!-- =========================
+                         NOTIFICACIÓN
+                    ========================== -->
+
+                    <div class="security-notice">
+
+                        <span class="notice-icon">
+                            ⓘ
+                        </span>
+
+                        <p>
+
+                            Se envió un código a tu correo
+                            (estudiante@mathy.com).
+                            ¡Revisa tu bandeja de entrada!
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- =========================
+                         VERIFICACIÓN DEL CÓDIGO
+                    ========================== -->
+
+                    <div class="verification-section">
+
+                        <label for="verification-code">
+
+                            Ingrese el código de verificación
+
+                        </label>
+
+
+                        <div class="verification-fields">
+
+                            <!-- Campo del código -->
+
+                            <div class="input-wrapper code-input">
+
+                                <span class="input-icon">
+                                    ✓
+                                </span>
+
+                                <input
+                                    type="text"
+                                    id="verification-code"
+                                    placeholder="M - 4 8 2 9"
+                                    maxlength="9"
+                                >
+
+                            </div>
+
+
+                            <!-- Botón verificar -->
+
+                            <button
+                                class="verify-button"
+                                type="button"
+                            >
+                                Verificar código
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </article>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
