@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Crear Cuenta - JAD Mathy</title>
   <link rel="stylesheet" href="estilos/estilos_registros.css">
+  <script src="JS/registro.js" defer></script>
 </head>
 
 <body>
@@ -30,7 +31,7 @@
 
         <img
           class="brand-logo"
-          src="img/LOGO MATHY VERTICAL_SIN FONDO.webp"
+          src="../img/LOGO MATHY VERTICAL_SIN FONDO.webp"
           alt="Logo de Mathy"
         >
 
@@ -86,7 +87,7 @@
 
 
       <!-- Formulario de registro -->
-      <form class="login-form register-form">
+      <form class="login-form register-form" id="registerForm" >
 
         <!-- Nombre de Nick -->
         <div class="input-group">
@@ -114,7 +115,7 @@
 
           <div class="input-wrapper">
             <input
-              type="text"
+              type="date"
               id="birthdate"
               class="text-input"
               placeholder="12/04/2012"
@@ -177,6 +178,8 @@
 
             <img
               class="input-icon"
+              tabindex="0"
+              role="button"
               src="https://c.animaapp.com/QOnBXDNZ/img/eye.svg"
               alt="Mostrar contraseña"
             >
@@ -201,6 +204,8 @@
 
             <img
               class="input-icon"
+              tabindex="0"
+              role="button"
               src="https://c.animaapp.com/QOnBXDNZ/img/eye.svg"
               alt="Mostrar contraseña"
             >
@@ -212,24 +217,25 @@
         <div class="terms-container">
 
           <label class="terms-option">
-            <input type="checkbox" required>
+            <input type="checkbox" id="terms" required>
             <span>
               Acepto los términos de servicio
             </span>
           </label>
 
           <label class="terms-option">
-            <input type="checkbox" required>
+            <input type="checkbox" id="privacy" required>
             <span>
               He leído y acepto la Política de privacidad
             </span>
           </label>
 
         </div>
-
+        <P id="registerMessage">
+        </P>
 
         <!-- Botón de registro -->
-        <button type="submit" class="btn-primary">
+        <button type="submit" class="btn-primary" >
           Crear Cuenta
         </button>
 
