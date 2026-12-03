@@ -10,7 +10,7 @@
     <title>JAD | Evaluación diagnóstica</title>
 
     <!-- Conexión con la hoja de estilos CSS -->
-    <link rel="stylesheet" href="estiloLeccion.css">
+    <link rel="stylesheet" href="estilos/estiloLeccion.css">
 
     <!-- Conexión con el archivo JavaScript -->
     <script src="JS/leccion.js" defer></script>
@@ -38,7 +38,13 @@
             </header>
 
             <!-- BARRA DE PROGRESO -->
-            <div class="progress-track">
+            <div class="progress-track"
+                role="progressbar"
+                aria-label="Progreso de la evaluación"
+                aria-valuemin="0"
+                aria-valuemax="10"
+                aria-valuenow="0"
+                id="progressTrack">
                 <div
                     class="progress-fill"
                     id="progressFill">
@@ -101,7 +107,9 @@
                 </div>
 
                 <button
+                    type="button"
                     class="primary-button"
+
                     id="startButton">
                     Comenzar evaluación →
                 </button>
@@ -124,30 +132,37 @@
 
                 <!-- Opciones generadas dinámicamente por JavaScript -->
                 <div
-                    class="options-container"
-                    id="optionsContainer">
+                class="options-container"
+                id="optionsContainer"
+                role="group"
+                aria-label="Opciones de respuesta">
                 </div>
 
-                <p class="selection-message" id="selectionMessage"
-                   aria-live="polite">
+                <p
+                class="selection-message"
+                id="selectionMessage"
+                aria-live="polite">
                 </p>
 
                 <!-- NAVEGACIÓN ENTRE PREGUNTAS -->
                 <div class="navigation">
 
                     <button
+                        type="button"
                         class="secondary-button"
                         id="previousButton">
                         ← Anterior
                     </button>
 
                     <button
+                        type="button"
                         class="primary-button"
                         id="nextButton">
                         Siguiente →
                     </button>
 
                     <button
+                        type="submit"
                         class="primary-button hidden"
                         id="finishButton">
                         Finalizar evaluación ✓
@@ -195,11 +210,17 @@
                 </div>
 
                 <button
+                    type="button"
                     class="primary-button"
                     id="restartButton">
                     Volver a comenzar
                 </button>
-
+                <button
+             type="button"
+            class="secondary-button"
+            id="homeButton">
+             Ir a la página principal →
+                </button>
             </section>
 
         </section>
@@ -210,7 +231,7 @@
 
             <div class="tip-header">
 
-                <span class="tip-icon"g>💡</span>
+                <span class="tip-icon">💡</span>
 
                 <div>
                     <strong>Consejo</strong>

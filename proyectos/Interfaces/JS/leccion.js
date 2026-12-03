@@ -1,5 +1,5 @@
 /* ==================================================
-   JAD - EVALUACIÓN DIAGNÓSTICA INICIAL
+    EVALUACIÓN DIAGNÓSTICA INICIAL
 
    Objetivo:
    Identificar conocimientos previos del estudiante
@@ -105,6 +105,25 @@ const questions = [
     }
 
 ];
+//Validacion para las respuestas creadas 
+questions.forEach(function (question, index) {
+
+    if (
+        !Array.isArray(question.options) ||
+        question.options.length !== 4 ||
+        !Number.isInteger(question.answer) ||
+        question.answer < 0 ||
+        question.answer >= question.options.length
+    ) {
+
+        throw new Error(
+            "Error en la configuración de la pregunta " +
+            (index + 1)
+        );
+
+    }
+
+});
 
 
 /* ==================================================
@@ -134,6 +153,7 @@ const previousButton = document.getElementById("previousButton");
 const nextButton = document.getElementById("nextButton");
 const finishButton = document.getElementById("finishButton");
 const restartButton = document.getElementById("restartButton");
+const homeButton = document.getElementById("homeButton");
 
 const questionCategory = document.getElementById("questionCategory");
 const questionNumber = document.getElementById("questionNumber");
@@ -145,7 +165,7 @@ const progressText = document.getElementById("progressText");
 const progressFill = document.getElementById("progressFill");
 
 const selectionMessage = document.getElementById("selectionMessage");
-
+const progressTrack = document.getElementById("progressTrack");
 
 /* ==================================================
    4. INICIAR EVALUACIÓN
@@ -213,14 +233,17 @@ function showQuestion() {
         // Guardar respuesta al seleccionar.
         radio.addEventListener("change", function () {
 
-            answers[currentQuestion] = index;
+        answers[currentQuestion] = index;
 
-            selectionMessage.textContent =
-                "Respuesta seleccionada.";
+         selectionMessage.textContent =
+        "Respuesta seleccionada.";
 
-            updateOptionsStyle();
+        updateOptionsStyle();
+
+        updateProgress();
 
         });
+
 
         label.appendChild(radio);
         label.appendChild(text);
@@ -269,7 +292,11 @@ function updateOptionsStyle() {
 
 function updateProgress() {
 
-    const total = questions.length;
+const total = questions.length;
+
+    const answered = answers.filter(
+        answer => answer !== null
+    ).length;
 
     const position = currentQuestion + 1;
 
@@ -277,13 +304,21 @@ function updateProgress() {
         "Pregunta " + position + "/" + total;
 
     const percentage =
-        (position / total) * 100;
+        (answered / total) * 100;
 
     progressFill.style.width =
         percentage + "%";
 
-}
+    // Actualizar accesibilidad
+    if (progressTrack) {
 
+        progressTrack.setAttribute(
+            "aria-valuenow",
+            answered
+        );
+
+}
+}
 
 /* ==================================================
    8. CONTROLAR BOTONES DE NAVEGACIÓN
@@ -625,5 +660,23 @@ restartButton.addEventListener("click", function () {
 
     document.getElementById("encouragementText").textContent =
         "¡Confía en tus conocimientos!";
+        progressText.textContent =
+    "Pregunta 0/" + questions.length;
+
+    progressFill.style.width = "0%";
+    //Reiniciamos los atributos 
+    progressTrack.setAttribute(
+    "aria-valuenow",
+    "0"
+    );
+    selectionMessage.textContent = "";
+});
+/* ==================================================
+   16. REGRESAR A LA PÁGINA PRINCIPAL
+================================================== */
+
+homeButton.addEventListener("click", function () {
+
+    window.location.href = "pagina_principal";
 
 });
