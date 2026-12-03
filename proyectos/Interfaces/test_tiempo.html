@@ -9,7 +9,9 @@
     <title>JAD MATHY | Meta Diaria</title>
 
     <link rel="stylesheet" href="estilos/estilos_registros.css">
-    <script src="JS/tiempo.js"></script>
+
+    <!-- Carga optimizada de JavaScript -->
+    <script src="JS/tiempo.js" defer></script>
 </head>
 
 <body>
@@ -41,7 +43,7 @@
                     </h1>
 
                     <p class="brand-description">
-                        Completa estos rápidos pasos para que 
+                        Completa estos rápidos pasos para que
                         el zorro cree el camino de aprendizaje
                         perfecto para ti.
                     </p>
@@ -95,7 +97,7 @@
                 <div class="test-brand">
                     <img
                         src="img/LOGO-MATHY-ORIGINAL_SINFONDO-.webp"
-                        alt="JAD"
+                        alt="Logo de JAD Mathy"
                         class="test-logo"
                     >
 
@@ -132,10 +134,10 @@
 
 
                 <!-- OPCIONES DE TIEMPO -->
-                <form class="login-form daily-form">
+                <form class="login-form daily-form" id="dailyForm">
 
                     <fieldset class="daily-options">
-
+                        
                         <legend class="visually-hidden">
                             Selecciona tu meta diaria
                         </legend>
@@ -235,7 +237,7 @@
                         </label>
 
                     </fieldset>
-
+                    <p id="dailyMessage" role="status" aria-live="polite"></p>
                 </form>
 
             </section>
@@ -244,11 +246,20 @@
             <!-- NAVEGACIÓN -->
             <footer class="test-navigation">
 
-                <button type="button" class="btn-back">
+                <button
+                    type="button"
+                    class="btn-back"
+                    id="btnBack"
+                >
                     Atrás
                 </button>
 
-                <button type="button" class="btn-start-experience">
+                <button
+                    type="submit"
+                    form="dailyForm"
+                    class="btn-start-experience"
+                     id="btnStart"
+                >
                     EMPEZAR EXPERIENCIA
                 </button>
 

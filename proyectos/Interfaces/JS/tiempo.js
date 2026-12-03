@@ -72,7 +72,7 @@ function updateSelectedOption() {
 
         option.classList.toggle(
             "selected",
-            radio.checked
+            radio && radio.checked
         );
 
     });
@@ -105,14 +105,16 @@ dailyOptions.forEach(option => {
 
 
 // 6. BOTÓN ATRÁS
-
+if (btnBack){
 btnBack.addEventListener("click", function () {
 
     // Regresar a la pantalla de grado de estudio
 
-    window.location.href = "configuracion.html";
+    window.location.href = "registro.html";
 
 });
+}
+
 
 
 // 7. FINALIZAR Y GUARDAR LA META DIARIA
@@ -201,7 +203,7 @@ dailyForm.addEventListener("submit", function (event) {
 
         setTimeout(function () {
 
-            window.location.href = "nivel_inicial.html";
+            window.location.href = "confirmacion_prueba.html";
 
         }, 1000);
 
