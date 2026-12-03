@@ -12,8 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const ROUTES = {
-        quickTest: 'test-diagnostico.html',
-        startFromZero: 'index.html'
+        quickTest: 'pruebaDiagnostica.html',
+        startFromZero: 'pagina_principal.html'
     };
 
     const quickTestCard = document.querySelector('.initial-option.quick-test');
