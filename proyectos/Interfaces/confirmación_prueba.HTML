@@ -9,7 +9,7 @@
     <title>JAD MATHY | Nivel Inicial</title>
 
     <link rel="stylesheet" href="estilos/estilos_registros.css">
-    <script src="JS/confirmarPrueba.js"></script>
+    <script src="JS/confirmarPrueba.js" defer ></script>
 </head>
 
 <body>
@@ -67,8 +67,8 @@
                 </li>
 
                 <li class="test-step completed">
-                    <span class="step-number" aria-label="Completado">
-                        ✓
+                    <span class="step-number" aria-label="Paso completado">
+                      ✓
                     </span>
 
                     <div class="step-information">
@@ -224,6 +224,7 @@
                 <button
                     type="button"
                     class="btn-quick-test"
+                    id="btnQuickTest"
                 >
                     Quiero empezar el test
                 </button>
@@ -231,6 +232,7 @@
                 <button
                     type="button"
                     class="btn-start-from-zero"
+                    id="btnStartFromZero"
                 >
                     No gracias quiero empezar desde cero
                 </button>
