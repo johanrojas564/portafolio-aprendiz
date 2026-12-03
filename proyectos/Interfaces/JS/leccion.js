@@ -677,6 +677,6 @@ restartButton.addEventListener("click", function () {
 
 homeButton.addEventListener("click", function () {
 
-    window.location.href = "pagina_principal";
+    window.location.href = "pagina_principal.html";
 
 });
