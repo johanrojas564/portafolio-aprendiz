@@ -5,8 +5,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>JAD MATHY | Configuración inicial</title>
-    <script src="JS/configuracion.js"></script>
+
+    <script src="JS/configuracion.js" defer></script>
+
     <link rel="stylesheet" href="estilos/estilos_registros.css">
 </head>
 
@@ -19,12 +22,15 @@
 
             <!-- Decoraciones matemáticas -->
             <div class="math-decorations" aria-hidden="true">
+
                 <span class="math-badge plus">+</span>
                 <span class="math-badge minus">×</span>
                 <span class="math-badge divide">÷</span>
                 <span class="math-badge multiply">−</span>
                 <span class="math-badge pi">π</span>
+
             </div>
+
 
             <!-- Contenido principal de marca -->
             <section class="brand-content">
@@ -36,18 +42,21 @@
                 >
 
                 <div>
+
                     <h1 class="brand-title">
                         ¡Tu aventura matemática te espera!
                     </h1>
 
                     <p class="brand-description">
-                        Completa estos rápidos pasos para que JAD
+                        Completa estos rápidos pasos para que MATHY
                         el zorro cree el camino de aprendizaje
                         perfecto para ti.
                     </p>
+
                 </div>
 
             </section>
+
 
             <!-- Indicador de pasos -->
             <ol class="test-steps">
@@ -56,26 +65,43 @@
                     <span class="step-number">1</span>
 
                     <div class="step-information">
+
                         <h2>Grado de Estudio</h2>
-                        <p>Adaptamos los desafíos a tu nivel escolar.</p>
+
+                        <p>
+                            Adaptamos los desafíos a tu nivel escolar.
+                        </p>
+
                     </div>
                 </li>
+
 
                 <li class="test-step">
                     <span class="step-number">2</span>
 
                     <div class="step-information">
+
                         <h2>Meta Diaria</h2>
-                        <p>Tú decides cuánto tiempo jugar al día.</p>
+
+                        <p>
+                            Tú decides cuánto tiempo jugar al día.
+                        </p>
+
                     </div>
                 </li>
+
 
                 <li class="test-step">
                     <span class="step-number">3</span>
 
                     <div class="step-information">
+
                         <h2>Nivel Inicial</h2>
-                        <p>Elige una prueba de diagnóstico o empieza de cero.</p>
+
+                        <p>
+                            Elige una prueba de diagnóstico o empieza de cero.
+                        </p>
+
                     </div>
                 </li>
 
@@ -84,13 +110,15 @@
         </aside>
 
 
-        <!-- PANEL DERECHO: CONFIGURACIÓN DEL TEST -->
+        <!-- PANEL DERECHO: CONFIGURACIÓN -->
         <section class="login-container test-container">
+
 
             <!-- Encabezado y progreso -->
             <header class="test-header">
 
                 <div class="test-brand">
+
                     <img
                         src="img/LOGO MATHY HORIZONTAL-SIN FONDO.webp"
                         alt="JAD"
@@ -98,18 +126,25 @@
                     >
 
                     <span>Mathy</span>
+
                 </div>
 
-                <nav class="test-progress" aria-label="Progreso de configuración">
+
+                <nav
+                    class="test-progress"
+                    aria-label="Progreso de configuración"
+                >
+
                     <span class="progress-indicator active"></span>
                     <span class="progress-indicator"></span>
                     <span class="progress-indicator"></span>
+
                 </nav>
 
             </header>
 
 
-            <!-- Selección del grado de estudio -->
+            <!-- Selección del grado -->
             <section class="test-content">
 
                 <div class="form-title-group">
@@ -126,13 +161,14 @@
                 </div>
 
 
-                <form class="login-form grade-form">
+                <form class="login-form grade-form" id="configForm">
 
                     <fieldset class="grade-options">
 
                         <legend class="visually-hidden">
                             Selecciona tu grado de estudio
                         </legend>
+
 
                         <!-- Opción primaria -->
                         <label class="grade-option selected">
@@ -147,6 +183,7 @@
                             <span class="grade-letter">A</span>
 
                             <span class="grade-information">
+
                                 <strong>Primaria</strong>
 
                                 <small>
@@ -154,6 +191,7 @@
                                     Conceptos básicos, juego guiado
                                     y sumas divertidas.
                                 </small>
+
                             </span>
 
                         </label>
@@ -171,6 +209,7 @@
                             <span class="grade-letter">B</span>
 
                             <span class="grade-information">
+
                                 <strong>Bachillerato</strong>
 
                                 <small>
@@ -178,6 +217,7 @@
                                     Desafíos lógicos, álgebra básica
                                     y geometría espacial.
                                 </small>
+
                             </span>
 
                         </label>
@@ -186,17 +226,34 @@
 
                 </form>
 
+
+                <!-- Mensajes de validación -->
+                <p
+                    id="formMessage"
+                    aria-live="polite"
+                    role="status"
+                ></p>
+
             </section>
 
 
-            <!-- Navegación entre pasos -->
+            <!-- Navegación -->
             <footer class="test-navigation">
 
-                <button type="button" class="btn-back">
+                <button
+                    type="button"
+                    class="btn-back"
+                    id="btnBack"
+                >
                     Atrás
                 </button>
 
-                <button type="button" class="btn-register">
+
+                <button
+                    type="button"
+                    class="btn-register"
+                    id="btnNext"
+                >
                     Siguiente
                 </button>
 
