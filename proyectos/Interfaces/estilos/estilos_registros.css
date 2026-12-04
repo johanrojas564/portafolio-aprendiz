@@ -1307,7 +1307,9 @@ a {
 .btn-start-from-zero {
     background-color: var(--secondary);
 }
-
+[hidden] {
+  display: none !important;
+}
 
 /* ==================================================
     MEDIA QUERIES

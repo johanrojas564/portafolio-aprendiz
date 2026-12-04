@@ -3,64 +3,100 @@
 // VERIFICACIÓN DE CORREO - JAD MATHY
 // ============================================
 
-// Seleccionar elementos del HTML
+
+// ============================================
+// 1. SELECCIONAR ELEMENTOS DEL HTML
+// ============================================
+
 const verificationForm = document.getElementById("verificationForm");
 
 const emailInput = document.getElementById("email");
 
-const sendCodeButton = document.getElementById("sendCodeButton");
-const verifyCodeButton = document.getElementById("verifyCodeButton");
+const sendCodeButton = document.getElementById("sendCodeBtn");
+const verifyCodeButton = document.getElementById("verifyCodeBtn");
 
-const sendMessage = document.getElementById("sendMessage");
+const sendMessage = document.getElementById("emailStatus");
 const verificationMessage = document.getElementById("verificationMessage");
 
 const otpSection = document.getElementById("otpSection");
+
 const verificationStatus = document.getElementById("verificationStatus");
 
-// Seleccionar las cuatro casillas del código
-const otpInputs = [
-    document.getElementById("digit1"),
-    document.getElementById("digit2"),
-    document.getElementById("digit3"),
-    document.getElementById("digit4")
+const otpInputs = Array.from(
+    document.querySelectorAll(".otp-input")
+);
+
+
+// ============================================
+// 2. COMPROBAR ELEMENTOS DEL HTML
+// ============================================
+
+const elementosRequeridos = [
+    verificationForm,
+    emailInput,
+    sendCodeButton,
+    verifyCodeButton,
+    sendMessage,
+    verificationMessage,
+    otpSection,
+    verificationStatus
 ];
 
-// Variables para controlar la verificación
+if (
+    elementosRequeridos.some(elemento => !elemento) ||
+    otpInputs.length !== 4
+) {
+    console.error(
+        "Error: faltan elementos HTML o los identificadores no coinciden."
+    );
+
+    throw new Error("No se pudo inicializar el módulo de verificación.");
+}
+
+
+// ============================================
+// 3. VARIABLES DE CONTROL
+// ============================================
+
 let codigoGenerado = "";
 let correoVerificado = "";
+
 let codigoEnviado = false;
 let correoValidado = false;
 
 
 // ============================================
-// MOSTRAR MENSAJES
+// 4. MOSTRAR MENSAJES
 // ============================================
 
 function mostrarMensaje(elemento, mensaje, tipo) {
 
     elemento.textContent = mensaje;
-    elemento.className = tipo;
+
+    elemento.className = `status-message ${tipo}`;
+
+    elemento.hidden = false;
 
 }
 
 
 // ============================================
-// LIMPIAR MENSAJES
+// 5. LIMPIAR MENSAJES
 // ============================================
 
 function limpiarMensajes() {
 
     sendMessage.textContent = "";
-    sendMessage.className = "";
+    sendMessage.hidden = true;
 
     verificationMessage.textContent = "";
-    verificationMessage.className = "";
+    verificationMessage.hidden = true;
 
 }
 
 
 // ============================================
-// VALIDAR CORREO ELECTRÓNICO
+// 6. VALIDAR CORREO
 // ============================================
 
 function validarCorreo() {
@@ -101,7 +137,7 @@ function validarCorreo() {
 
 
 // ============================================
-// GENERAR CÓDIGO DE SEGURIDAD
+// 7. GENERAR CÓDIGO OTP
 // ============================================
 
 function generarCodigo() {
@@ -116,12 +152,12 @@ function generarCodigo() {
 
 
 // ============================================
-// LIMPIAR CASILLAS DEL CÓDIGO
+// 8. LIMPIAR CASILLAS OTP
 // ============================================
 
 function limpiarCodigo() {
 
-    otpInputs.forEach(function(input) {
+    otpInputs.forEach(input => {
 
         input.value = "";
 
@@ -131,14 +167,51 @@ function limpiarCodigo() {
 
 
 // ============================================
-// ENVIAR CÓDIGO
+// 9. RESTABLECER VERIFICACIÓN
+// ============================================
+
+function restablecerVerificacion() {
+
+    codigoGenerado = "";
+
+    codigoEnviado = false;
+
+    correoValidado = false;
+
+    correoVerificado = "";
+
+    otpSection.hidden = true;
+
+    verifyCodeButton.hidden = true;
+
+    verificationStatus.hidden = true;
+
+    limpiarCodigo();
+
+    limpiarMensajes();
+
+}
+
+
+// ============================================
+// 10. EVITAR ENVÍO DEL FORMULARIO
+// ============================================
+
+verificationForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+});
+
+
+// ============================================
+// 11. ENVIAR CÓDIGO
 // ============================================
 
 sendCodeButton.addEventListener("click", function() {
 
     limpiarMensajes();
 
-    // Validar el correo
     if (!validarCorreo()) {
 
         return;
@@ -153,42 +226,46 @@ sendCodeButton.addEventListener("click", function() {
     correoVerificado = correoActual;
 
     codigoEnviado = true;
+
     correoValidado = false;
 
-    // Mostrar sección para ingresar el código
+    // Mostrar sección OTP
     otpSection.hidden = false;
 
-    // Ocultar estado de verificación anterior
+    // Mostrar botón verificar
+    verifyCodeButton.hidden = false;
+
+    // Ocultar verificación anterior
     verificationStatus.hidden = true;
 
-    // Limpiar las casillas
+    // Limpiar campos
     limpiarCodigo();
 
-    // Mostrar mensaje de envío
+    // Mostrar mensaje
     mostrarMensaje(
         sendMessage,
         "Se generó un código de prueba para tu verificación.",
         "status-success"
     );
 
-    // Mostrar el código en la consola para realizar pruebas
-    console.log("Código de prueba JAD Mathy:", codigoGenerado);
+    // Mostrar código en consola para pruebas
+    console.log("Código OTP de prueba:", codigoGenerado);
 
-    console.log("Correo:", correoVerificado);
+    console.log("Correo asociado:", correoVerificado);
 
-    // Llevar el cursor a la primera casilla
+    // Enfocar primera casilla
     otpInputs[0].focus();
 
 });
 
 
 // ============================================
-// CONTROLAR LOS CUATRO DÍGITOS
+// 12. CONTROL DE LOS CUATRO DÍGITOS
 // ============================================
 
 otpInputs.forEach(function(input, index) {
 
-    // Permitir solamente números
+    // Permitir únicamente números
     input.addEventListener("input", function() {
 
         input.value = input.value.replace(/\D/g, "").slice(0, 1);
@@ -196,10 +273,11 @@ otpInputs.forEach(function(input, index) {
         limpiarMensajes();
 
         correoValidado = false;
+
         verificationStatus.hidden = true;
 
-        // Pasar a la siguiente casilla
-        if (input.value !== "" && index < otpInputs.length - 1) {
+        // Avanzar automáticamente
+        if (input.value !== "" && index < 3) {
 
             otpInputs[index + 1].focus();
 
@@ -208,12 +286,75 @@ otpInputs.forEach(function(input, index) {
     });
 
 
-    // Retroceder a la casilla anterior
+    // Retroceder con Backspace
     input.addEventListener("keydown", function(event) {
 
-        if (event.key === "Backspace" && input.value === "" && index > 0) {
+        if (
+            event.key === "Backspace" &&
+            input.value === "" &&
+            index > 0
+        ) {
 
             otpInputs[index - 1].focus();
+
+        }
+
+        // Navegación con flechas
+        if (event.key === "ArrowLeft" && index > 0) {
+
+            otpInputs[index - 1].focus();
+
+        }
+
+        if (event.key === "ArrowRight" && index < 3) {
+
+            otpInputs[index + 1].focus();
+
+        }
+
+    });
+
+
+    // Permitir pegar código desde cualquiera de las casillas
+    input.addEventListener("paste", function(event) {
+
+        event.preventDefault();
+
+        const textoPegado = event.clipboardData
+            .getData("text")
+            .replace(/\D/g, "")
+            .slice(0, 4);
+
+        if (!textoPegado) {
+
+            return;
+
+        }
+
+        otpInputs.forEach(function(casilla, posicion) {
+
+            casilla.value = textoPegado[posicion] || "";
+
+        });
+
+        limpiarMensajes();
+
+        correoValidado = false;
+
+        verificationStatus.hidden = true;
+
+        // Enfocar siguiente casilla vacía
+        const siguienteVacio = otpInputs.find(
+            casilla => casilla.value === ""
+        );
+
+        if (siguienteVacio) {
+
+            siguienteVacio.focus();
+
+        } else {
+
+            otpInputs[3].focus();
 
         }
 
@@ -223,103 +364,58 @@ otpInputs.forEach(function(input, index) {
 
 
 // ============================================
-// PEGAR EL CÓDIGO COMPLETO
-// ============================================
-
-otpInputs[0].addEventListener("paste", function(event) {
-
-    event.preventDefault();
-
-    const textoPegado = event.clipboardData
-        .getData("text")
-        .replace(/\D/g, "")
-        .slice(0, 4);
-
-    otpInputs.forEach(function(input, index) {
-
-        input.value = textoPegado[index] || "";
-
-    });
-
-    limpiarMensajes();
-
-    correoValidado = false;
-    verificationStatus.hidden = true;
-
-    // Enfocar la última casilla disponible
-    const siguienteVacio = otpInputs.find(function(input) {
-
-        return input.value === "";
-
-    });
-
-    if (siguienteVacio) {
-
-        siguienteVacio.focus();
-
-    } else {
-
-        otpInputs[3].focus();
-
-    }
-
-});
-
-
-// ============================================
-// VERIFICAR CÓDIGO
+// 13. VERIFICAR CÓDIGO
 // ============================================
 
 verifyCodeButton.addEventListener("click", function() {
 
     limpiarMensajes();
 
-    // Comprobar que se haya enviado un código
+    // Comprobar que exista un código enviado
     if (!codigoEnviado) {
 
         mostrarMensaje(
             verificationMessage,
             "Primero debes solicitar un código de seguridad.",
-            "error"
+            "status-error"
         );
 
         return;
 
     }
 
-    // Comprobar que el correo no haya cambiado
+
+    // Comprobar que el correo siga siendo el mismo
     const correoActual = emailInput.value.trim().toLowerCase();
 
     if (correoActual !== correoVerificado) {
 
+        restablecerVerificacion();
+
         mostrarMensaje(
             verificationMessage,
             "El correo cambió. Debes solicitar un nuevo código.",
-            "error"
+            "status-error"
         );
-
-        otpSection.hidden = true;
-        codigoEnviado = false;
 
         return;
 
     }
 
+
     // Obtener los cuatro dígitos
-    const codigoIngresado = otpInputs.map(function(input) {
-
-        return input.value;
-
-    }).join("");
+    const codigoIngresado = otpInputs
+        .map(input => input.value)
+        .join("");
 
 
-    // Comprobar que se hayan ingresado los cuatro dígitos
+    // Comprobar que el código esté completo
     if (codigoIngresado.length !== 4) {
 
         mostrarMensaje(
             verificationMessage,
             "Debes ingresar los cuatro dígitos del código.",
-            "error"
+            "status-error"
         );
 
         return;
@@ -327,7 +423,7 @@ verifyCodeButton.addEventListener("click", function() {
     }
 
 
-    // Comparar el código ingresado con el generado
+    // Comparar códigos
     if (codigoIngresado !== codigoGenerado) {
 
         correoValidado = false;
@@ -337,7 +433,7 @@ verifyCodeButton.addEventListener("click", function() {
         mostrarMensaje(
             verificationMessage,
             "El código ingresado es incorrecto. Inténtalo nuevamente.",
-            "error"
+            "status-error"
         );
 
         return;
@@ -345,48 +441,65 @@ verifyCodeButton.addEventListener("click", function() {
     }
 
 
-    // Verificación exitosa
+    // ========================================
+    // VERIFICACIÓN EXITOSA
+    // ========================================
+
     correoValidado = true;
 
+    // Evitar reutilizar el código
+    codigoEnviado = false;
+
+    codigoGenerado = "";
+
+    // Mostrar éxito
     verificationStatus.hidden = false;
 
     mostrarMensaje(
         verificationMessage,
         "Tu correo electrónico fue verificado correctamente.",
-        "success"
+        "status-success"
     );
 
-    console.log("Correo verificado correctamente:", correoVerificado);
+    // Bloquear campos y botones
+    emailInput.disabled = true;
+
+    otpInputs.forEach(input => {
+
+        input.disabled = true;
+
+    });
+
+    sendCodeButton.disabled = true;
+
+    verifyCodeButton.disabled = true;
+
+    console.log(
+        "Correo verificado correctamente:",
+        correoVerificado
+    );
 
 });
 
 
 // ============================================
-// DETECTAR CAMBIOS EN EL CORREO
+// 14. DETECTAR CAMBIOS EN EL CORREO
 // ============================================
 
 emailInput.addEventListener("input", function() {
 
     emailInput.setCustomValidity("");
 
-    limpiarMensajes();
-
-    // Si el usuario modifica el correo,
-    // debe solicitar un nuevo código.
     if (
         codigoEnviado &&
         emailInput.value.trim().toLowerCase() !== correoVerificado
     ) {
 
-        codigoEnviado = false;
-        correoValidado = false;
+        restablecerVerificacion();
 
-        codigoGenerado = "";
+    } else {
 
-        otpSection.hidden = true;
-        verificationStatus.hidden = true;
-
-        limpiarCodigo();
+        limpiarMensajes();
 
     }
 
@@ -394,7 +507,19 @@ emailInput.addEventListener("input", function() {
 
 
 // ============================================
-// INICIALIZACIÓN
+// 15. INICIALIZACIÓN
 // ============================================
 
-console.log("JAD Mathy: módulo de verificación cargado.");
+otpSection.hidden = true;
+
+verifyCodeButton.hidden = true;
+
+verificationStatus.hidden = true;
+
+sendMessage.hidden = true;
+
+verificationMessage.hidden = true;
+
+console.log(
+    "JAD Mathy: módulo de verificación cargado correctamente."
+);
