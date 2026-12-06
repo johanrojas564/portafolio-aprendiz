@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         perfil: 'perfil.html',
 
-        configuracion: 'configuracion.html',
+        configuracion: 'ajustes.html',
 
         historial: 'progreso.html',
 
