@@ -68,15 +68,15 @@ body {
 }
 
 .brand-icon {
-    width: 50rem;
-    height: auto;
-
     display: block;
+    width: 220px;
+    max-width: 100%;
+    height: 56px;
     object-fit: contain;
-
-    flex-shrink: 0;
-
+    object-position: center;
 }
+
+
 
 .brand-name {
     font-size: 17px;
