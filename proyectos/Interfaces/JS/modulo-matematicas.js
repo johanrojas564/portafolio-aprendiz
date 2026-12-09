@@ -219,7 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     backBtn?.addEventListener('click', () => {
         // Ajusta la ruta a tu página principal si tiene otro nombre
-        window.location.href = 'index.html';
+        window.location.href = 'pagina_principal.html';
     });
 
     // Delegación de eventos para iniciar lecciones o avisar si está bloqueada

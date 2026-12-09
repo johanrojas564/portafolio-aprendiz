@@ -37,7 +37,7 @@
         <label for="menu-toggle" class="logo">
 
             <div class="logo-icon">
-                <i class="fa-solid fa-graduation-cap"></i>
+
             </div>
 
             <div class="logo-text">
@@ -50,27 +50,18 @@
         <!-- Opciones de navegación -->
         <nav class="navigation">
 
-            <a href="#" class="nav-item">
+            <a href="progreso.html" class="nav-item">
                 <i class="fa-solid fa-table-columns"></i>
-                <span>Dashboard</span>
+                <span>Progreso</span>
             </a>
 
-            <a href="#" class="nav-item">
+            <a href="pagina_principal.html" class="nav-item">
                 <i class="fa-solid fa-book-open"></i>
                 <span>Lecciones</span>
             </a>
 
-            <a href="#" class="nav-item">
-                <i class="fa-solid fa-pen"></i>
-                <span>Ejercicios</span>
-            </a>
 
-            <a href="#" class="nav-item">
-                <i class="fa-solid fa-medal"></i>
-                <span>Logros</span>
-            </a>
-
-            <a href="#" class="nav-item active">
+            <a href="perfil.html" class="nav-item active">
                 <i class="fa-solid fa-user"></i>
                 <span>Mi Perfil</span>
             </a>
@@ -80,7 +71,7 @@
         <!-- Configuración inferior -->
         <div class="sidebar-footer">
 
-            <a href="#" class="nav-item">
+            <a href="ajustes.html" class="nav-item">
                 <i class="fa-solid fa-gear"></i>
                 <span>Ajustes</span>
             </a>
@@ -99,7 +90,9 @@
         <header class="topbar">
 
             <h1>Mi Perfil de Usuario</h1>
-
+                <button class="menu-button" id="menu-button" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
             <div class="topbar-actions">
 
                 <div class="points">
@@ -107,7 +100,7 @@
                     1.240 XP
                 </div>
 
-                <button class="profile-button" aria-label="Perfil">
+                <button class="profile-button" id="profile-button" aria-label="Perfil">
                     <i class="fa-solid fa-user"></i>
                 </button>
 
@@ -122,7 +115,7 @@
             <article class="profile-card">
 
                 <!-- Botón decorativo -->
-                <button class="add-button" aria-label="Agregar">
+                <button class="add-button" id="add-button" aria-label="Agregar">
                     <i class="fa-solid fa-plus"></i>
                 </button>
 
@@ -131,14 +124,14 @@
 
                     <i class="fa-solid fa-user-graduate"></i>
 
-                    <span class="avatar-name">Mathy</span>
+                    <span class="avatar-name" id="avatar-name">Mathy</span>
 
                 </div>
 
                 <!-- Información del estudiante -->
                 <div class="student-info">
 
-                    <h2>¡Hola, JAD Aventurero!</h2>
+                   <h2 id="student-name">¡Hola, Aventurero!</h2>
 
                     <p>Estudiante Nivel 15</p>
 
@@ -165,7 +158,7 @@
 
                     <h2>Configuración de Seguridad</h2>
 
-                    <button class="close-button" aria-label="Cerrar">
+                    <button class="close-button" id="close-button" aria-label="Cerrar">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
 
@@ -231,7 +224,7 @@
                 </p>
 
                 <!-- Botón para enviar código -->
-                <button class="send-code-button">
+                <button class="send-code-button" id="send-code-button">
 
                     Enviar código de acceso
 
@@ -242,10 +235,8 @@
 
                     <i class="fa-regular fa-circle-info"></i>
 
-                    <p>
-                        Se envió un código a tu correo
-                        (estudiante@mathy.com).
-                        ¡Revisa tu bandeja de entrada!
+                   <p id="information-text">
+                        Solicita un código para verificar tu identidad.
                     </p>
 
                 </div>
@@ -257,25 +248,28 @@
                         Ingresa el código de verificación
                     </label>
 
+
                     <div class="verification-form">
 
                         <div class="input-wrapper code-input">
 
                             <i class="fa-solid fa-check"></i>
 
-                            <input
-                                type="text"
-                                id="verification-code"
-                                value="M-4829"
-                                maxlength="6"
+                           <input
+                            type="text"
+                            id="verification-code"
+                            placeholder="Ingresa tu código"
+                            maxlength="6"
+                            inputmode="numeric"
+                            disabled
                             >
 
                         </div>
 
-                        <button class="verify-button">
+                        <button class="verify-button" id="verify-button" disabled>
                             Verificar código
                         </button>
-
+                        <p id="verification-message"></p>
                     </div>
 
                 </div>

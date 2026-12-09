@@ -203,7 +203,7 @@ dailyForm.addEventListener("submit", function (event) {
 
         setTimeout(function () {
 
-            window.location.href = "confirmacion_prueba.html";
+            window.location.href = "pruebaDiagnostica.html";
 
         }, 1000);
 
